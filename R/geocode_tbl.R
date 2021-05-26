@@ -146,7 +146,7 @@ reverse_geocode_tbl <- function(tbl, longitude, latitude) {
     )
 
   message(
-    "If file is larger than 8 MB, it must be splitted\n",
+    "If file is larger than 50 MB, it must be splitted\n",
     "Size is : ", format_object_size(x = file.size(tmp), units = "auto")
   )
 
