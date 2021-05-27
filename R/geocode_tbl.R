@@ -6,6 +6,7 @@
 #' @param adresse adress column 
 #' @param code_insee official citycode column
 #' @param code_postal official postcode column
+#' @param result_columns which columns should be sent back
 #'
 #' @return an augmented data frame of class tbl with latitude, longitude, etc
 #' @export 
@@ -21,7 +22,7 @@
 #' geocode_tbl(tbl = table_test, adresse = x)
 #' geocode_tbl(tbl = table_test, adresse = x, code_postal = y)
 #' 
-geocode_tbl <- function(tbl, adresse, code_insee = NULL, code_postal = NULL) {
+geocode_tbl <- function(tbl, adresse, code_insee = NULL, code_postal = NULL, result_columns = NULL) {
 
   tmp <- paste0(tempfile(), ".csv")
   message("Writing tempfile to...", tmp)
@@ -60,10 +61,14 @@ geocode_tbl <- function(tbl, adresse, code_insee = NULL, code_postal = NULL) {
   purrr::discard(rlang::quo_is_null) %>%
   purrr::map(rlang::quo_name)
 
+  if (!is.null(result_columns)) {
+    body$result_columns <- result_columns
+  }
+  
   body$data <- httr::upload_file(path = tmp)
   body$delimiter <- ","
 
-  base_url  <- "http://api-adresse.data.gouv/search/csv/"
+  base_url  <- "http://api-adresse.data.gouv.fr/search/csv/"
 
   query_results <- httr::POST(
     url = base_url,
