@@ -63,7 +63,7 @@ geocode_tbl <- function(tbl, adresse, code_insee = NULL, code_postal = NULL) {
   body$data <- httr::upload_file(path = tmp)
   body$delimiter <- ","
 
-  base_url  <- "http://ban.addok.xyz/search/csv/"
+  base_url  <- "http://api-adresse.data.gouv/search/csv/"
 
   query_results <- httr::POST(
     url = base_url,
