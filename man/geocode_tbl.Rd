@@ -4,7 +4,13 @@
 \alias{geocode_tbl}
 \title{Geocode tbl}
 \usage{
-geocode_tbl(tbl, adresse, code_insee = NULL, code_postal = NULL)
+geocode_tbl(
+  tbl,
+  adresse,
+  code_insee = NULL,
+  code_postal = NULL,
+  result_columns = NULL
+)
 }
 \arguments{
 \item{tbl}{a data frame or tibble}
@@ -14,6 +20,8 @@ geocode_tbl(tbl, adresse, code_insee = NULL, code_postal = NULL)
 \item{code_insee}{official citycode column}
 
 \item{code_postal}{official postcode column}
+
+\item{result_columns}{which columns should be sent back}
 }
 \value{
 an augmented data frame of class tbl with latitude, longitude, etc

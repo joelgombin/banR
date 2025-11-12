@@ -62,7 +62,9 @@ geocode_tbl <- function(tbl, adresse, code_insee = NULL, code_postal = NULL, res
   purrr::map(rlang::quo_name)
 
   if (!is.null(result_columns)) {
-    body$result_columns <- result_columns
+    for (i in result_columns) {
+      body$result_columns <- i
+    }
   }
   
   body$data <- httr::upload_file(path = tmp)
